@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171717"><meta name="description" content="MEWAT RIDE - Your city, your ride">
+<link rel="manifest" href="manifest.json">
+<title>MEWAT RIDE</title>
+<style>
+:root{--yellow:#facc15;--ink:#171717}*{box-sizing:border-box}body{margin:0;background:#f4f4f4;color:#171717;font-family:Arial,sans-serif}.hero{background:var(--ink);color:white;padding:30px 22px 24px;border-radius:0 0 24px 24px}.logo{font-size:27px;font-weight:800;color:var(--yellow)}.tag{font-size:11px;letter-spacing:1px;margin-top:4px}.welcome{font-size:23px;font-weight:700;margin-top:28px}.loc{color:#ddd;margin-top:8px;font-size:14px}.wrap{padding:20px;max-width:520px;margin:auto}.heading{font-size:19px;font-weight:700;margin:18px 0 12px}.label{font-size:13px;font-weight:700;display:block;margin:13px 0 7px}input{width:100%;padding:15px;border:1px solid #ddd;border-radius:12px;background:white;font-size:16px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{border:1px solid #ddd;border-radius:12px;padding:16px;background:white;font-weight:700;font-size:16px}.choice.active{background:#fef3c7;border:2px solid #eab308;padding:15px}.primary{width:100%;border:0;border-radius:13px;background:var(--yellow);padding:17px;font-size:18px;font-weight:800;margin-top:25px}.muted{text-align:center;color:#777;font-size:13px;margin:22px 0}.card{background:white;border-radius:16px;padding:18px;margin-top:18px;box-shadow:0 2px 12px #0000000d}.hidden{display:none}.status{color:#167a38;font-weight:700;margin-top:12px}.small{font-size:13px;color:#666;line-height:1.5}.topline{display:flex;justify-content:space-between;align-items:center}.lang{background:#333;color:white;border:1px solid #666;border-radius:20px;padding:7px 12px}
+</style></head>
+<body>
+<header class="hero"><div class="topline"><div><div class="logo">🏍️ MEWAT RIDE</div><div class="tag">YOUR CITY, YOUR RIDE</div></div><button class="lang" id="langBtn">हिन्दी</button></div><div class="welcome" id="welcome">आपका स्वागत है!</div><div class="loc">📍 Firozpur Jhirka, Haryana</div></header>
+<main class="wrap" id="booking">
+<div class="heading" id="bookTitle">अपनी राइड बुक करें</div>
+<label class="label" for="pickup" id="pickupLabel">Pickup Location</label><input id="pickup" value="Firozpur Jhirka" autocomplete="street-address">
+<label class="label" for="drop" id="dropLabel">Drop Location</label><input id="drop" placeholder="आप कहाँ जाना चाहते हैं?">
+<div class="heading" id="rideTitle">राइड का प्रकार चुनें</div><div class="choices" id="services"></div>
+<div class="heading" id="payTitle">Payment Method</div><div class="choices" id="payments"></div>
+<button class="primary" id="bookBtn">राइड खोजें</button>
+<p class="muted">Bike • Auto • Car • Parcel Delivery</p>
+</main>
+<main class="wrap hidden" id="confirmation"><div class="card"><div style="font-size:42px;text-align:center">✓</div><h2 id="confirmTitle">Booking Request तैयार है</h2><div id="details"></div><div class="status" id="demoStatus">Demo Request — अभी ड्राइवर को नहीं भेजी गई</div><p class="small">यह अभी परीक्षण स्क्रीन है। वास्तविक ड्राइवर मिलान, GPS और भुगतान चालू नहीं हैं।</p><button class="primary" id="backBtn">वापस जाएँ</button></div></main>
+<script>
+let ride='Bike', payment='Cash', hindi=true;
+const $=id=>document.getElementById(id);
+function drawChoices(){
+ $('services').innerHTML=['Bike','Auto','Car','Delivery'].map(x=>`<button class="choice ${ride===x?'active':''}" data-ride="${x}">${x==='Bike'?'🏍️':x==='Auto'?'🛺':x==='Car'?'🚗':'📦'} ${x}</button>`).join('');
+ $('payments').innerHTML=['Cash','UPI'].map(x=>`<button class="choice ${payment===x?'active':''}" data-pay="${x}">${x==='Cash'?'💵':'📱'} ${x}</button>`).join('');
+ document.querySelectorAll('[data-ride]').forEach(b=>b.onclick=()=>{ride=b.dataset.ride;drawChoices()});
+ document.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{payment=b.dataset.pay;drawChoices()});
+}
+drawChoices();
+$('bookBtn').onclick=()=>{
+ const p=$('pickup').value.trim(), d=$('drop').value.trim();
+ if(!p||!d){alert(hindi?'कृपया Pickup और Drop दोनों भरें।':'Please enter pickup and drop locations.');return}
+ $('details').innerHTML=`<p><b>Booking ID:</b> DEMO-${Date.now().toString().slice(-6)}</p><p><b>Ride:</b> ${ride}</p><p><b>Pickup:</b> ${escapeHtml(p)}</p><p><b>Drop:</b> ${escapeHtml(d)}</p><p><b>Payment:</b> ${payment}</p>`;
+ $('booking').classList.add('hidden');$('confirmation').classList.remove('hidden');window.scrollTo(0,0);
+};
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('backBtn').onclick=()=>{$('confirmation').classList.add('hidden');$('booking').classList.remove('hidden');window.scrollTo(0,0)};
+$('langBtn').onclick=()=>{hindi=!hindi;$('langBtn').textContent=hindi?'हिन्दी':'English';$('welcome').textContent=hindi?'आपका स्वागत है!':'Welcome!';$('bookTitle').textContent=hindi?'अपनी राइड बुक करें':'Book your ride';$('pickupLabel').textContent=hindi?'Pickup स्थान':'Pickup Location';$('dropLabel').textContent=hindi?'Drop स्थान':'Drop Location';$('drop').placeholder=hindi?'आप कहाँ जाना चाहते हैं?':'Where do you want to go?';$('rideTitle').textContent=hindi?'राइड का प्रकार चुनें':'Choose ride type';$('payTitle').textContent='Payment Method';$('bookBtn').textContent=hindi?'राइड खोजें':'Find a Ride';$('confirmTitle').textContent=hindi?'Booking Request तैयार है':'Booking request ready';$('backBtn').textContent=hindi?'वापस जाएँ':'Go back'};
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script></body></html>
