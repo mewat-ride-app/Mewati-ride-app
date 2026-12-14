@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
+    function userRole(role) {
+      return signedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == role;
+    }
+    function approvedDriver() {
+      return signedIn() &&
+        get(/databases/$(database)/documents/drivers/$(request.auth.uid)).data.status == 'approved';
+    }
+
+    match /users/{uid} {
+      allow create: if isSelf(uid) &&
+        request.resource.data.role in ['customer','driver'];
+      allow read: if isSelf(uid);
+      allow update: if isSelf(uid) &&
+        request.resource.data.role == resource.data.role;
+      allow delete: if false;
+    }
+
+    match /drivers/{uid} {
+      allow create: if isSelf(uid) &&
+        request.resource.data.uid == uid &&
+        request.resource.data.status == 'pending';
+      allow read: if isSelf(uid) || approvedDriver();
+      allow update: if isSelf(uid) &&
+        resource.data.status != 'approved' &&
+        request.resource.data.status == 'pending';
+      allow delete: if false;
+    }
+
+    match /rides/{rideId} {
+      allow create: if signedIn() &&
+        request.resource.data.customerId == request.auth.uid &&
+        request.resource.data.status == 'requested' &&
+        request.resource.data.driverId == null;
+      allow read: if signedIn() &&
+        (resource.data.customerId == request.auth.uid ||
+         resource.data.driverId == request.auth.uid ||
+         (approvedDriver() && resource.data.status == 'requested'));
+      allow update: if signedIn() && (
+        (resource.data.customerId == request.auth.uid &&
+         resource.data.status == 'requested' &&
+         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pickup','drop','rideType','payment'])) ||
+        (approvedDriver() &&
+         resource.data.status == 'requested' &&
+         request.resource.data.status == 'accepted' &&
+         request.resource.data.driverId == request.auth.uid &&
+         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','driverId','acceptedAt']))
+      );
+      allow delete: if false;
+    }
+
+    match /payments/{paymentId} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,43 +1,75 @@
 <!doctype html>
-<html lang="hi">
-<head>
+<html lang="hi"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#171717"><meta name="description" content="MEWAT RIDE - Your city, your ride">
-<link rel="manifest" href="manifest.json">
-<title>MEWAT RIDE</title>
+<meta name="theme-color" content="#171717"><meta name="description" content="MEWAT RIDE - पूरे मेवात की राइड बुकिंग">
+<link rel="manifest" href="./manifest.json"><title>MEWAT RIDE</title>
 <style>
-:root{--yellow:#facc15;--ink:#171717}*{box-sizing:border-box}body{margin:0;background:#f4f4f4;color:#171717;font-family:Arial,sans-serif}.hero{background:var(--ink);color:white;padding:30px 22px 24px;border-radius:0 0 24px 24px}.logo{font-size:27px;font-weight:800;color:var(--yellow)}.tag{font-size:11px;letter-spacing:1px;margin-top:4px}.welcome{font-size:23px;font-weight:700;margin-top:28px}.loc{color:#ddd;margin-top:8px;font-size:14px}.wrap{padding:20px;max-width:520px;margin:auto}.heading{font-size:19px;font-weight:700;margin:18px 0 12px}.label{font-size:13px;font-weight:700;display:block;margin:13px 0 7px}input{width:100%;padding:15px;border:1px solid #ddd;border-radius:12px;background:white;font-size:16px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{border:1px solid #ddd;border-radius:12px;padding:16px;background:white;font-weight:700;font-size:16px}.choice.active{background:#fef3c7;border:2px solid #eab308;padding:15px}.primary{width:100%;border:0;border-radius:13px;background:var(--yellow);padding:17px;font-size:18px;font-weight:800;margin-top:25px}.muted{text-align:center;color:#777;font-size:13px;margin:22px 0}.card{background:white;border-radius:16px;padding:18px;margin-top:18px;box-shadow:0 2px 12px #0000000d}.hidden{display:none}.status{color:#167a38;font-weight:700;margin-top:12px}.small{font-size:13px;color:#666;line-height:1.5}.topline{display:flex;justify-content:space-between;align-items:center}.lang{background:#333;color:white;border:1px solid #666;border-radius:20px;padding:7px 12px}
-</style></head>
-<body>
-<header class="hero"><div class="topline"><div><div class="logo">🏍️ MEWAT RIDE</div><div class="tag">YOUR CITY, YOUR RIDE</div></div><button class="lang" id="langBtn">हिन्दी</button></div><div class="welcome" id="welcome">आपका स्वागत है!</div><div class="loc">📍 Firozpur Jhirka, Haryana</div></header>
-<main class="wrap" id="booking">
-<div class="heading" id="bookTitle">अपनी राइड बुक करें</div>
-<label class="label" for="pickup" id="pickupLabel">Pickup Location</label><input id="pickup" value="Firozpur Jhirka" autocomplete="street-address">
-<label class="label" for="drop" id="dropLabel">Drop Location</label><input id="drop" placeholder="आप कहाँ जाना चाहते हैं?">
-<div class="heading" id="rideTitle">राइड का प्रकार चुनें</div><div class="choices" id="services"></div>
-<div class="heading" id="payTitle">Payment Method</div><div class="choices" id="payments"></div>
-<button class="primary" id="bookBtn">राइड खोजें</button>
-<p class="muted">Bike • Auto • Car • Parcel Delivery</p>
+:root{--y:#facc15;--ink:#171717;--bg:#f4f4f4;--muted:#666}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}.hero{background:var(--ink);color:white;padding:24px 20px;border-radius:0 0 22px 22px}.logo{font-size:25px;font-weight:900;color:var(--y)}.tag{font-size:11px;letter-spacing:1px;margin-top:4px}.wrap{max-width:560px;margin:auto;padding:16px}.card{background:#fff;border-radius:16px;padding:17px;margin:14px 0;box-shadow:0 2px 12px #0000000c}.title{font-size:19px;font-weight:800;margin:12px 0}.muted,.small{color:var(--muted);font-size:13px;line-height:1.5}label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}input,select{width:100%;padding:14px;border:1px solid #ddd;border-radius:11px;font-size:16px;background:white}.btn{border:0;border-radius:12px;background:var(--y);padding:14px 16px;font-size:16px;font-weight:800;width:100%;margin-top:12px}.btn.dark{background:#222;color:white}.btn.alt{background:#eee}.row{display:flex;gap:9px}.row>*{flex:1}.hidden{display:none!important}.choice{padding:13px;border:1px solid #ddd;background:white;border-radius:11px;font-weight:700}.choice.active{border:2px solid #d5a900;background:#fff8d9}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.status{padding:10px;border-radius:10px;background:#fff8d9;font-size:13px;margin-top:10px}.ride{border:1px solid #eee;border-radius:12px;padding:13px;margin:10px 0}.ride h3{margin:0 0 8px;font-size:16px}.pill{font-size:11px;background:#eee;border-radius:20px;padding:5px 8px}.danger{color:#a12626}.good{color:#167a38}#recaptcha-container{margin-top:10px}.top{display:flex;align-items:center;justify-content:space-between}.tabs{display:flex;gap:8px}.tabs button{flex:1}.hidden{display:none}
+</style>
+</head><body>
+<header class="hero"><div class="top"><div><div class="logo">🏍️ MEWAT RIDE</div><div class="tag">YOUR CITY, YOUR RIDE</div></div><span class="pill">MEWAT • HARYANA</span></div><h2 id="headline">आपकी सवारी, आपके मेवात में</h2><div class="small" style="color:#ddd">एक ऐप • ग्राहक और ड्राइवर दोनों के लिए</div></header>
+<main class="wrap">
+<section id="login" class="card">
+ <div class="title">मोबाइल नंबर से Login</div>
+ <p class="small">पहले अपना मोबाइल नंबर OTP से सत्यापित करें। Country code सहित नंबर डालें, जैसे +919876543210.</p>
+ <label>मोबाइल नंबर</label><input id="phone" type="tel" placeholder="+91XXXXXXXXXX" autocomplete="tel">
+ <div id="recaptcha-container"></div>
+ <button class="btn" id="sendOtp">OTP भेजें</button>
+ <div id="otpArea" class="hidden"><label>OTP कोड</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" placeholder="6 अंकों का OTP"><button class="btn dark" id="verifyOtp">OTP Verify करें</button></div>
+ <div id="loginMsg" class="status">OTP भेजने के लिए अपना नंबर डालें।</div>
+</section>
+<section id="role" class="card hidden">
+ <div class="title">आप MEWAT RIDE कैसे इस्तेमाल करेंगे?</div>
+ <p class="small">एक ही अकाउंट में भूमिका चुनें। ड्राइवर अकाउंट Admin की मंजूरी के बाद ही राइड स्वीकार कर पाएगा।</p>
+ <div class="grid"><button class="choice" id="asCustomer">🙋 ग्राहक</button><button class="choice" id="asDriver">🛺 ड्राइवर</button></div>
+ <button class="btn alt" id="logout">Logout</button>
+</section>
+<section id="customer" class="hidden">
+ <div class="card"><div class="top"><div class="title">राइड बुक करें</div><button class="choice" id="logoutC">Logout</button></div>
+ <label>Pickup Location</label><input id="pickup" placeholder="उदाहरण: फिरोजपुर झिरका">
+ <label>Drop Location</label><input id="drop" placeholder="आप कहाँ जाना चाहते हैं?">
+ <label>सवारी चुनें</label><div class="grid" id="rideTypes"><button class="choice active" data-type="Bike">🏍️ Bike</button><button class="choice" data-type="Auto">🛺 Auto</button><button class="choice" data-type="Car">🚗 Car</button><button class="choice" data-type="Delivery">📦 Delivery</button></div>
+ <label>Payment</label><select id="payment"><option>Cash</option><option>UPI (बाद में चालू होगा)</option></select>
+ <button class="btn" id="createRide">राइड रिक्वेस्ट भेजें</button><div id="customerMsg" class="status">अभी कोई राइड नहीं चुनी गई।</div></div>
+ <div class="card"><div class="title">मेरी बुकिंग</div><div id="myRides" class="small">बुकिंग लोड हो रही है...</div></div>
+</section>
+<section id="driver" class="hidden">
+ <div class="card"><div class="top"><div class="title">Driver Dashboard</div><button class="choice" id="logoutD">Logout</button></div>
+ <div id="driverStatus" class="status">ड्राइवर प्रोफाइल की स्थिति जाँची जा रही है।</div>
+ <label>आपका नाम</label><input id="driverName" placeholder="पूरा नाम">
+ <label>वाहन</label><select id="vehicle"><option>Bike</option><option>Auto</option><option>Car</option></select>
+ <label>वाहन नंबर</label><input id="vehicleNo" placeholder="HR XX XX XXXX">
+ <button class="btn" id="saveDriver">ड्राइवर प्रोफाइल जमा करें</button></div>
+ <div class="card"><div class="title">उपलब्ध राइड रिक्वेस्ट</div><div id="availableRides" class="small">रिक्वेस्ट लोड हो रही हैं...</div></div>
+ <div class="card"><div class="title">मेरी स्वीकार की गई राइड</div><div id="driverRides" class="small">लोड हो रहा है...</div></div>
+</section>
+<footer class="small" style="text-align:center;padding:20px">MEWAT RIDE • सुरक्षित सफर, बेहतर मेवात<br>यह शुरुआती MVP है। किराया, लाइव GPS और ऑनलाइन भुगतान अभी चालू नहीं हैं।</footer>
 </main>
-<main class="wrap hidden" id="confirmation"><div class="card"><div style="font-size:42px;text-align:center">✓</div><h2 id="confirmTitle">Booking Request तैयार है</h2><div id="details"></div><div class="status" id="demoStatus">Demo Request — अभी ड्राइवर को नहीं भेजी गई</div><p class="small">यह अभी परीक्षण स्क्रीन है। वास्तविक ड्राइवर मिलान, GPS और भुगतान चालू नहीं हैं।</p><button class="primary" id="backBtn">वापस जाएँ</button></div></main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-let ride='Bike', payment='Cash', hindi=true;
-const $=id=>document.getElementById(id);
-function drawChoices(){
- $('services').innerHTML=['Bike','Auto','Car','Delivery'].map(x=>`<button class="choice ${ride===x?'active':''}" data-ride="${x}">${x==='Bike'?'🏍️':x==='Auto'?'🛺':x==='Car'?'🚗':'📦'} ${x}</button>`).join('');
- $('payments').innerHTML=['Cash','UPI'].map(x=>`<button class="choice ${payment===x?'active':''}" data-pay="${x}">${x==='Cash'?'💵':'📱'} ${x}</button>`).join('');
- document.querySelectorAll('[data-ride]').forEach(b=>b.onclick=()=>{ride=b.dataset.ride;drawChoices()});
- document.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{payment=b.dataset.pay;drawChoices()});
-}
-drawChoices();
-$('bookBtn').onclick=()=>{
- const p=$('pickup').value.trim(), d=$('drop').value.trim();
- if(!p||!d){alert(hindi?'कृपया Pickup और Drop दोनों भरें।':'Please enter pickup and drop locations.');return}
- $('details').innerHTML=`<p><b>Booking ID:</b> DEMO-${Date.now().toString().slice(-6)}</p><p><b>Ride:</b> ${ride}</p><p><b>Pickup:</b> ${escapeHtml(p)}</p><p><b>Drop:</b> ${escapeHtml(d)}</p><p><b>Payment:</b> ${payment}</p>`;
- $('booking').classList.add('hidden');$('confirmation').classList.remove('hidden');window.scrollTo(0,0);
-};
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('backBtn').onclick=()=>{$('confirmation').classList.add('hidden');$('booking').classList.remove('hidden');window.scrollTo(0,0)};
-$('langBtn').onclick=()=>{hindi=!hindi;$('langBtn').textContent=hindi?'हिन्दी':'English';$('welcome').textContent=hindi?'आपका स्वागत है!':'Welcome!';$('bookTitle').textContent=hindi?'अपनी राइड बुक करें':'Book your ride';$('pickupLabel').textContent=hindi?'Pickup स्थान':'Pickup Location';$('dropLabel').textContent=hindi?'Drop स्थान':'Drop Location';$('drop').placeholder=hindi?'आप कहाँ जाना चाहते हैं?':'Where do you want to go?';$('rideTitle').textContent=hindi?'राइड का प्रकार चुनें':'Choose ride type';$('payTitle').textContent='Payment Method';$('bookBtn').textContent=hindi?'राइड खोजें':'Find a Ride';$('confirmTitle').textContent=hindi?'Booking Request तैयार है':'Booking request ready';$('backBtn').textContent=hindi?'वापस जाएँ':'Go back'};
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
-</script></body></html>
+const firebaseConfig={apiKey:"AIzaSyA9r5XJVc2Lz86QtgFi0fY2dXl7b9765Y",authDomain:"mewat-ride.firebaseapp.com",projectId:"mewat-ride",storageBucket:"mewat-ride.firebasestorage.app",messagingSenderId:"864353396323",appId:"1:864353396323:web:b05af0300034376a23fa56",measurementId:"G-ME3BF0608D"};
+firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore();
+const $=id=>document.getElementById(id);let confirmation=null,currentUser=null,selectedType='Bike',unsubs=[];
+function msg(id,t,cls=''){const e=$(id);e.textContent=t;e.className='status '+cls}
+function show(id){['login','role','customer','driver'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+function clean(){unsubs.forEach(f=>f&&f());unsubs=[]}
+function errorText(e){return e?.message||String(e)}
+window.addEventListener('load',()=>{if(window.recaptchaVerifier)return;try{window.recaptchaVerifier=new firebase.auth.RecaptchaVerifier('recaptcha-container',{size:'normal'});window.recaptchaVerifier.render()}catch(e){msg('loginMsg','reCAPTCHA लोड नहीं हुआ: '+errorText(e),'danger')}});
+$('sendOtp').onclick=async()=>{const p=$('phone').value.trim();if(!/^\+\d{10,15}$/.test(p)){msg('loginMsg','कृपया +91 सहित सही मोबाइल नंबर डालें।','danger');return}try{if(!window.recaptchaVerifier)window.recaptchaVerifier=new firebase.auth.RecaptchaVerifier('recaptcha-container',{size:'normal'});confirmation=await auth.signInWithPhoneNumber(p,window.recaptchaVerifier);$('otpArea').classList.remove('hidden');msg('loginMsg','OTP भेज दिया गया है। SMS देखें।','good')}catch(e){msg('loginMsg','OTP नहीं भेजा गया: '+errorText(e),'danger');try{window.recaptchaVerifier?.clear();window.recaptchaVerifier=null}catch(_){}}};
+$('verifyOtp').onclick=async()=>{try{await confirmation.confirm($('otp').value.trim());msg('loginMsg','मोबाइल सत्यापित हो गया।','good')}catch(e){msg('loginMsg','OTP गलत या expire है: '+errorText(e),'danger')}};
+auth.onAuthStateChanged(async u=>{clean();currentUser=u;if(!u){show('login');return}const s=await db.collection('users').doc(u.uid).get();if(!s.exists){show('role')}else{const role=s.data().role;if(role==='customer'){show('customer');watchCustomer()}else if(role==='driver'){show('driver');loadDriver()}else show('role')}});
+async function setRole(role){try{await db.collection('users').doc(currentUser.uid).set({uid:currentUser.uid,phone:currentUser.phoneNumber||'',role,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});if(role==='customer'){show('customer');watchCustomer()}else{show('driver');loadDriver()}}catch(e){alert('प्रोफाइल सेव नहीं हुई: '+errorText(e))}}
+$('asCustomer').onclick=()=>setRole('customer');$('asDriver').onclick=()=>setRole('driver');
+async function logout(){clean();await auth.signOut()}['logout','logoutC','logoutD'].forEach(id=>$(id).onclick=logout);
+$('rideTypes').onclick=e=>{const b=e.target.closest('[data-type]');if(!b)return;selectedType=b.dataset.type;document.querySelectorAll('[data-type]').forEach(x=>x.classList.toggle('active',x===b))};
+$('createRide').onclick=async()=>{const pickup=$('pickup').value.trim(),drop=$('drop').value.trim();if(!pickup||!drop){msg('customerMsg','Pickup और Drop दोनों भरें।','danger');return}try{const ref=await db.collection('rides').add({customerId:currentUser.uid,customerPhone:currentUser.phoneNumber||'',pickup,drop,rideType:selectedType,payment:$('payment').value,status:'requested',driverId:null,createdAt:firebase.firestore.FieldValue.serverTimestamp()});msg('customerMsg','रिक्वेस्ट भेज दी गई। Booking ID: '+ref.id,'good')}catch(e){msg('customerMsg','बुकिंग सेव नहीं हुई: '+errorText(e),'danger')}};
+function watchCustomer(){const q=db.collection('rides').where('customerId','==',currentUser.uid).limit(20);unsubs.push(q.onSnapshot(s=>{$('myRides').innerHTML='';if(s.empty){$('myRides').textContent='अभी कोई बुकिंग नहीं।';return}s.forEach(d=>{const r=d.data(),el=document.createElement('div');el.className='ride';el.innerHTML=`<h3>${esc(r.rideType)} • ${esc(r.status)}</h3><div>${esc(r.pickup)} → ${esc(r.drop)}</div><div class="small">Booking: ${esc(d.id)} ${r.driverId?'• Driver assigned':''}</div>`;$('myRides').appendChild(el)})},e=>msg('customerMsg','बुकिंग पढ़ने में समस्या: '+errorText(e),'danger')))}
+async function loadDriver(){const p=await db.collection('drivers').doc(currentUser.uid).get();if(p.exists){const d=p.data();$('driverName').value=d.name||'';$('vehicle').value=d.vehicle||'Bike';$('vehicleNo').value=d.vehicleNo||'';msg('driverStatus','ड्राइवर स्थिति: '+(d.status==='approved'?'Approved':d.status==='rejected'?'Rejected':'Pending Admin Approval'),d.status==='approved'?'good':'')}else msg('driverStatus','पहले ड्राइवर प्रोफाइल जमा करें। Admin approval जरूरी है।');watchDriverRides()}
+$('saveDriver').onclick=async()=>{const name=$('driverName').value.trim(),vehicleNo=$('vehicleNo').value.trim();if(!name||!vehicleNo){msg('driverStatus','नाम और वाहन नंबर भरें।','danger');return}try{await db.collection('drivers').doc(currentUser.uid).set({uid:currentUser.uid,name,vehicle:$('vehicle').value,vehicleNo,phone:currentUser.phoneNumber||'',status:'pending',updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});await db.collection('users').doc(currentUser.uid).set({role:'driver'},{merge:true});msg('driverStatus','प्रोफाइल जमा हो गई। Admin की मंजूरी के बाद राइड मिलेगी।')}catch(e){msg('driverStatus','सेव नहीं हुआ: '+errorText(e),'danger')}}
+function watchDriverRides(){const prof=db.collection('drivers').doc(currentUser.uid);unsubs.push(prof.onSnapshot(async s=>{if(!s.exists||s.data().status!=='approved'){$('availableRides').textContent='ड्राइवर approval pending है।';return}const q=db.collection('rides').where('status','==','requested').limit(30);const off=q.onSnapshot(ss=>{const box=$('availableRides');box.innerHTML='';if(ss.empty){box.textContent='अभी कोई नई रिक्वेस्ट नहीं।';return}ss.forEach(d=>{const r=d.data(),el=document.createElement('div');el.className='ride';el.innerHTML=`<h3>${esc(r.rideType)} • ${esc(r.payment)}</h3><div>${esc(r.pickup)} → ${esc(r.drop)}</div><button class="btn" data-accept="${esc(d.id)}">Accept Ride</button>`;box.appendChild(el)});box.querySelectorAll('[data-accept]').forEach(b=>b.onclick=()=>acceptRide(b.dataset.accept))},e=>{$('availableRides').textContent='रिक्वेस्ट पढ़ने में समस्या: '+errorText(e)});unsubs.push(off)}))}
+async function acceptRide(id){try{await db.runTransaction(async tx=>{const ref=db.collection('rides').doc(id),s=await tx.get(ref);if(!s.exists||s.data().status!=='requested')throw new Error('यह राइड किसी और ने स्वीकार कर ली है।');tx.update(ref,{status:'accepted',driverId:currentUser.uid,acceptedAt:firebase.firestore.FieldValue.serverTimestamp()})});alert('राइड स्वीकार हो गई।')}catch(e){alert('राइड स्वीकार नहीं हुई: '+errorText(e))}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script>
+</body></html>

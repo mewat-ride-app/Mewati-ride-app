@@ -1,1 +1,9 @@
-{"name":"MEWAT RIDE","short_name":"Mewat Ride","start_url":"./","display":"standalone","background_color":"#f4f4f4","theme_color":"#171717","description":"Your city, your ride","icons":[]}
+{
+  "name": "MEWAT RIDE",
+  "short_name": "Mewat Ride",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f4f4",
+  "theme_color": "#171717",
+  "description": "पूरे मेवात की राइड बुकिंग"
+}
